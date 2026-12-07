@@ -61,11 +61,8 @@ pip3 install numpy
    ```bash
    cd NoisifyVHS
    ```
-3. *(Optional)* If you didn't install `numpy` via your system package manager, install it via `pip`:
-   ```bash
-   pip install -r requirements.txt
    ```
-4. Launch the app:
+3. Launch the app:
    ```bash
    python3 noisifyvhs.py
    ```
