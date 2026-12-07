@@ -20,25 +20,52 @@ NoisifyVHS is a single-file Python/Tkinter app for generating layered VHS noise 
 
 - Python 3.10+ recommended
 - `numpy`
-- `tkinter` included with most Python installs; on Debian/Ubuntu install with:
+- `tkinter` (usually included with Python, though some OSs package it separately)
+- Optional: `ffmpeg` for non-WAV input files (MP3, FLAC, OGG, M4A)
 
+### Installing Dependencies by OS
+
+#### Debian / Ubuntu / Linux Mint
 ```bash
-sudo apt install python3-tk
+sudo apt update
+sudo apt install python3-tk python3-numpy ffmpeg
 ```
 
-- Optional: `ffmpeg` for non-WAV input files
+#### Arch Linux / Manjaro / CachyOS
+```bash
+sudo pacman -S tk python-numpy ffmpeg
+```
+
+#### Fedora
+```bash
+sudo dnf install python3-tkinter python3-numpy ffmpeg
+```
+
+#### openSUSE
+```bash
+sudo zypper install python3-tk python3-numpy ffmpeg
+```
+
+#### macOS (via Homebrew)
+```bash
+brew install python-tk ffmpeg
+pip3 install numpy
+```
+
+*(Note: Omit `ffmpeg` from the commands above if you only plan to work with `.wav` files.)*
 
 ## How to run?
 
-Download the zip file, and on your terminal, enter it via cd, run these commands:
-
-`python3 noisifyvhs.py`
-
-## Project layout
-
-```text
-noisifyvhs.py                  main app
-assets/                        logos and boot animation
-LICENSE                        MIT license
-requirements.txt               runtime dependency
-```
+1. Download and extract the zip file (or clone the repository).
+2. Open your terminal and navigate into the project folder:
+   ```bash
+   cd NoisifyVHS
+   ```
+3. *(Optional)* If you didn't install `numpy` via your system package manager, install it via `pip`:
+   ```bash
+   pip install -r requirements.txt
+   ```
+4. Launch the app:
+   ```bash
+   python3 noisifyvhs.py
+   ```
