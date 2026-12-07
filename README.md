@@ -36,7 +36,7 @@ sudo apt install python3-tk python3-numpy ffmpeg
 sudo pacman -S tk python-numpy ffmpeg
 ```
 
-#### Fedora
+#### Fedora / Ultramarine / Nobara
 ```bash
 sudo dnf install python3-tkinter python3-numpy ffmpeg
 ```
