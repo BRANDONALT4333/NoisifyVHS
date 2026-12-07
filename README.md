@@ -61,7 +61,6 @@ pip3 install numpy
    ```bash
    cd NoisifyVHS
    ```
-   ```
 3. Launch the app:
    ```bash
    python3 noisifyvhs.py
