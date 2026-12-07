@@ -2,7 +2,6 @@
 
 import os
 import queue
-import random
 import re
 import shutil
 import struct
@@ -124,45 +123,9 @@ CORE = list(LAYERS)
 CACKLE = [(k, lab) for k, lab, g, *_ in EFFECTS if g == "cackle"]
 ALL_KEYS = [k for k, _ in CORE + CACKLE if k != "buzzhz"]
 
-
-PRESETS = {
-    "Worn tape": dict(hiss=55, bass=45, hum=45, buzz=35, buzzpitch=10, crackle=35, whine=10, flutter=30, pop=15),
-    "70s - Early home deck": dict(hiss=70, bass=55, hum=60, buzz=30, buzzpitch=10, crackle=10, whine=7, flutter=55),
-    "80s - Top-loader VCR": dict(hiss=60, bass=50, hum=45, buzz=40, buzzpitch=10, crackle=15, whine=12, flutter=35),
-    "90s - Rental tape": dict(hiss=50, bass=35, hum=35, buzz=40, buzzpitch=15, crackle=25, whine=10, flutter=25, pop=10),
-    "2000s - VHS/DVD combo": dict(hiss=35, bass=25, hum=30, buzz=30, whine=12, flutter=10),
-    "2010s - Nostalgia VCR": dict(hiss=25, bass=15, hum=20, buzz=15, whine=5),
-    "Clean VCR": dict(hiss=25, bass=20, hum=15, buzz=10, whine=4, flutter=8),
-    "Dirty VHS": dict(hiss=65, bass=40, hum=45, buzz=50, buzzpitch=20, crackle=55, whine=15, flutter=40, pop=30, fry=20),
-    "Broken / damaged": dict(hiss=70, bass=60, hum=55, buzz=65, buzzpitch=20, crackle=60, whine=22, flutter=70, pop=35, fry=30),
-    "Haunted basement": dict(hiss=45, bass=80, hum=75, buzz=60, buzzpitch=20, crackle=50, whine=22, flutter=60),
-    "Dusty & crackly": dict(hiss=50, bass=30, hum=30, buzz=25, crackle=80, whine=7, flutter=25, pop=60, fry=50),
-    "Rainy-day cabin": dict(hiss=35, bass=30, hum=30, buzz=10, fire=60, fry=35, pop=25),
-    "Late-night static": dict(hiss=65, bass=20, hum=40, buzz=45, buzzpitch=20, crackle=25, whine=20),
-}
-
-FX_PRESETS = {
-    "Light VHS": dict(noise="Clean VCR", fx_mix=75, fx_noise=45, fx_bass=35, fx_sub=10, fx_squash=25, fx_sat=25,
-                      fx_bw=25, fx_muffle=15, fx_wow=12, fx_flutter=8, fx_mono=25, fx_azimuth=10, fx_dips=4),
-    "Classic 90s VHS": dict(noise="90s - Rental tape", fx_mix=100, fx_noise=60, fx_bass=45, fx_sub=25, fx_squash=45,
-                            fx_sat=40, fx_bw=50, fx_muffle=30, fx_wow=25, fx_flutter=20, fx_mono=55, fx_azimuth=25,
-                            fx_dips=12),
-    "Bass-heavy VHS": dict(noise="Worn tape", fx_mix=100, fx_noise=50, fx_bass=85, fx_sub=60, fx_squash=50,
-                           fx_sat=45, fx_bw=45, fx_muffle=25, fx_wow=20, fx_flutter=15, fx_mono=50, fx_azimuth=20,
-                           fx_dips=8),
-    "Worn rental copy": dict(noise="Dirty VHS", fx_mix=100, fx_noise=65, fx_bass=50, fx_sub=30, fx_squash=55,
-                             fx_sat=55, fx_bw=65, fx_muffle=45, fx_wow=40, fx_flutter=30, fx_mono=70, fx_azimuth=35,
-                             fx_dips=22),
-    "Third-generation dub": dict(noise="Dirty VHS", fx_mix=100, fx_noise=70, fx_bass=40, fx_sub=20, fx_squash=65,
-                                 fx_sat=65, fx_bw=85, fx_muffle=60, fx_wow=45, fx_flutter=40, fx_mono=100,
-                                 fx_azimuth=40, fx_dips=30),
-    "Old home movie (70s)": dict(noise="70s - Early home deck", fx_mix=100, fx_noise=65, fx_bass=30, fx_sub=10,
-                                 fx_squash=50, fx_sat=50, fx_bw=75, fx_muffle=40, fx_wow=55, fx_flutter=35,
-                                 fx_mono=100, fx_azimuth=30, fx_dips=15),
-    "Broken / damaged": dict(noise="Broken / damaged", fx_mix=100, fx_noise=80, fx_bass=60, fx_sub=40, fx_squash=70,
-                             fx_sat=75, fx_bw=80, fx_muffle=70, fx_wow=80, fx_flutter=70, fx_mono=80, fx_azimuth=60,
-                             fx_dips=55),
-}
+DEFAULT_LEVELS = dict(hiss=55, bass=45, hum=45, buzz=35, buzzpitch=10, crackle=35, whine=10, flutter=30, pop=15)
+DEFAULT_FX = dict(fx_mix=100, fx_noise=60, fx_bass=45, fx_sub=25, fx_squash=45, fx_sat=40,
+                  fx_bw=50, fx_muffle=30, fx_wow=25, fx_flutter=20, fx_mono=55, fx_azimuth=25, fx_dips=12)
 
 
 class Continuous:
@@ -859,8 +822,8 @@ class App:
         self.style.theme_use("clam")
 
         self.dark = tk.BooleanVar(value=False)
-        self.vars = {k: tk.DoubleVar(value=0) for k in ALL_KEYS}
-        self.fx = {k: tk.DoubleVar(value=0) for k in FX_KEYS}
+        self.vars = {k: tk.DoubleVar(value=DEFAULT_LEVELS.get(k, 0)) for k in ALL_KEYS}
+        self.fx = {k: tk.DoubleVar(value=DEFAULT_FX.get(k, 0)) for k in FX_KEYS}
         self.buzzhz = tk.DoubleVar(value=120)
         self.preview_pos = tk.DoubleVar(value=0)
         self.allvars = {**self.vars, **self.fx, "buzzhz": self.buzzhz, "prevpos": self.preview_pos}
@@ -872,8 +835,6 @@ class App:
         self.master = tk.DoubleVar(value=70)
         self.sr = tk.StringVar(value="22050")
         self.mains = tk.StringVar(value="60")
-        self.preset = tk.StringVar(value="Worn tape")
-        self.fx_preset = tk.StringVar(value="Classic 90s VHS")
         self.use_audio = tk.BooleanVar(value=False)
         self.audio_info = tk.StringVar(value=NO_AUDIO_TEXT)
         self.autoplay = tk.BooleanVar(value=True)
@@ -898,8 +859,6 @@ class App:
                 pass
 
         self._build()
-        self.load_preset()
-        self.set_fx_values(FX_PRESETS[self.fx_preset.get()])
         self.apply_theme()
         root.bind_all("<MouseWheel>", self._wheel)
         root.bind_all("<Button-4>", self._wheel)
@@ -924,13 +883,6 @@ class App:
         ttk.Button(right, text="About", command=self.open_about).pack(anchor="e")
         ttk.Checkbutton(right, text="Dark theme", variable=self.dark, command=self.apply_theme).pack(anchor="e", pady=(6, 0))
 
-        row = ttk.Frame(self.root)
-        row.pack(fill="x", pady=(8, 4), **pad)
-        ttk.Label(row, text="Preset").pack(side="left")
-        cb = ttk.Combobox(row, textvariable=self.preset, values=list(PRESETS), state="readonly", width=24)
-        cb.pack(side="left", padx=10)
-        cb.bind("<<ComboboxSelected>>", self.load_preset)
-        ttk.Button(row, text="Surprise me", command=self.surprise).pack(side="left")
 
         menu = ttk.Frame(self.root)
         menu.pack(fill="x", pady=(6, 2), **pad)
@@ -991,12 +943,6 @@ class App:
         ttk.Button(head, text="Remove", command=self.clear_audio).pack(side="left", padx=6)
         ttk.Checkbutton(head, text="Use loaded audio", variable=self.use_audio).pack(side="left", padx=6)
         ttk.Label(tab, textvariable=self.audio_info, style="Sub.TLabel", wraplength=560, justify="left").pack(anchor="w", padx=8)
-        row = ttk.Frame(tab)
-        row.pack(fill="x", padx=8, pady=6)
-        ttk.Label(row, text="VHS-ify preset").pack(side="left")
-        cb = ttk.Combobox(row, textvariable=self.fx_preset, values=list(FX_PRESETS), state="readonly", width=26)
-        cb.pack(side="left", padx=10)
-        cb.bind("<<ComboboxSelected>>", self.load_fx_preset)
         sc = Scroll(tab)
         sc.pack(fill="both", expand=True)
         self.scrolls.append(sc)
@@ -1037,39 +983,6 @@ class App:
 
     def on_mains(self, _=None):
         self.buzzhz.set(2 * int(self.mains.get()))
-
-    def load_preset(self, _=None):
-        p = PRESETS[self.preset.get()]
-        for k, v in self.vars.items():
-            v.set(p.get(k, 0))
-
-    def set_fx_values(self, p):
-        for k in FX_KEYS:
-            self.fx[k].set(p.get(k, 0))
-
-    def load_fx_preset(self, _=None):
-        p = FX_PRESETS[self.fx_preset.get()]
-        self.set_fx_values(p)
-        if p.get("noise") in PRESETS:
-            self.preset.set(p["noise"])
-            self.load_preset()
-
-    def surprise(self):
-        core = {k for k, _ in CORE}
-        extra = [k for k in ALL_KEYS if k not in core]
-        on = set(random.sample(extra, 2))
-        for k, v in self.vars.items():
-            if k in core:
-                v.set(random.randint(10, 80))
-            else:
-                v.set(random.randint(25, 90) if k in on else 0)
-        self.buzzhz.set(random.randint(90, 240))
-        self.preset.set("Custom (surprise)")
-        if self.use_audio.get():
-            for k in FX_KEYS:
-                self.fx[k].set(random.randint(10, 80))
-            self.fx["fx_mix"].set(100)
-            self.fx_preset.set("Custom (surprise)")
 
     def apply_theme(self):
         c = THEMES["dark" if self.dark.get() else "light"]
