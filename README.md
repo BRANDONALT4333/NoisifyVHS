@@ -2,7 +2,7 @@
 
 <img width="384" height="384" alt="9XR2ITAAAABklEQVQDAJOHVAs7ZHAAAAAElFTkSuQmCC" src="https://github.com/user-attachments/assets/6717bba8-acdc-422c-94a1-7176d9708fb2" />
 
-A free and open sourced, period accurate, believable VHS-era tape noise! Add wow/flutter, hum, crackle, dropouts, and lo-fi tape character. Add your very own audio, and turn normal audio into VHS audio!
+**Finally!** A free and open sourced, period accurate, believable VHS-era tape noise generator! Add wow/flutter, hum, crackle, dropouts, and lo-fi tape character. Add your very own audio, and turn normal audio into VHS audio!
 
 NoisifyVHS is a single-file Python/Tkinter app for generating layered VHS noise beds and applying VHS-style processing to existing audio.
 
