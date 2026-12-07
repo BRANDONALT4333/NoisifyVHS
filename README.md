@@ -59,7 +59,7 @@ pip3 install numpy
 1. Download and extract the zip file (or clone the repository).
 2. Open your terminal and navigate into the project folder:
    ```bash
-   cd NoisifyVHS
+   cd NoisifyVHS-#.#.# (# means the version number.)
    ```
 3. Launch the app:
    ```bash
